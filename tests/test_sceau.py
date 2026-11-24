@@ -128,7 +128,12 @@ class LeMenuDefile(unittest.TestCase):
     def test_le_menu_est_rendu_defilant(self):
         source = _source()
         self.assertIn("this._defil = rendreDefilant(this.menu);", source)
-        self.assertIn("this._montrerEspace(sub)", _methode(source, "_ajouterEspace"))
+        espace = _methode(source, "_ajouterEspace")
+        self.assertIn("this._montrerEspace(sub)", espace)
+        # Sans cela, le sous-menu déplié reste à zéro pixel même dans la zone
+        # qui défile (vu sur la VM avec 1.22.0~essai3) : GNOME le rend
+        # rétrécissable dès que le menu touche le bas de l'écran.
+        self.assertIn("sub.menu._needsScrollbar = () => false;", espace)
         # Une source GLib laissée derrière soi après désactivation est un motif
         # de refus sur extensions.gnome.org, et une erreur dans le journal.
         self.assertIn("GLib.Source.remove(this._idDefil)", source)

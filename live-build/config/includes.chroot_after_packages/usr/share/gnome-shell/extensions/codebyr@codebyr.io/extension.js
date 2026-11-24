@@ -1427,6 +1427,13 @@ class Indicateur extends PanelMenu.Button {
                 sub.menu.addAction(_('Supprimer cet Espace'), () => this._gerer('delete', e.id, e.nom));
         }
         this.menu.addMenuItem(sub);
+        // Menu à la hauteur de l'écran : GNOME rend alors le sous-menu
+        // « défilant », ce qui l'autorise à rétrécir jusqu'à zéro — et c'est
+        // ce qu'il devient, puisque le contenu d'une zone qui défile reçoit sa
+        // hauteur MINIMALE. Avec notre défilement, le sous-menu garde toute sa
+        // hauteur et c'est le menu entier qui défile.
+        if (this._defil)
+            sub.menu._needsScrollbar = () => false;
         sub.menu.connect('open-state-changed', (m, ouvert) => {
             if (ouvert)
                 this._montrerEspace(sub);
